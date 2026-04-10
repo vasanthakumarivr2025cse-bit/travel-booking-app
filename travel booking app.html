@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Travel Booking App</title>
+  
+  <style>
+    body { font-family: cursive;background-color: lightgray; }
+    h1 { text-align: center; }
+    .buttons { text-align: center; margin: 20px;font-family: cursive; }
+    .buttons button { margin: 5px; padding: 10px;background-color: lightblue;border-color: #0c076e; font-family: cursive;}
+    .section { display: none; border: 2px solid #0c076e; padding: 10px; margin: 10px;background-color: lightblue; }
+    ul { list-style: none; padding: 0; }
+   
+  </style>
+</head>
+<body>
+  <h1>Travel Booking App</h1>
+  <center>
+  <h3>Book your tickets now!!</h3>
+</center>
+ 
+  <div class="buttons">
+    <button onclick="show('user')">Pasengers Booking Details</button>
+    <button onclick="show('admin')">Admin </button>
+  </div>
+
+  
+  <div id="user" class="section">
+    <h2>Pasengers Booking Details</h2>
+    <form id="form">
+      <label>Destination:</label>
+      <input id="dest" type="text" required>
+      <label>Date:</label>
+      <input id="date" type="date" required>
+      <button type="submit">Book</button>
+    </form>
+    <h3>My Bookings</h3>
+    <ul id="userList"></ul>
+  </div>
+
+  
+  <div id="admin" class="section">
+    <h2>Admin</h2>
+    <h3>All Bookings</h3>
+    <ul id="adminList"></ul>
+  </div>
+
+  <script>
+   
+    let bookings = [];
+
+    
+    function show(view) {
+      document.getElementById("user").style.display = (view === "user") ? "block" : "none";
+      document.getElementById("admin").style.display = (view === "admin") ? "block" : "none";
+      if (view === "admin") showAdmin();
+    }
+
+    
+    document.getElementById("form").onsubmit = function(error) {
+      error.preventDefault();
+      let dest = document.getElementById("dest").value;
+      let date = document.getElementById("date").value;
+      bookings.push({ user: "Guest", destination: dest, date: date });
+      showUser();
+      this.reset();
+    };
+
+    
+    function showUser() {
+      let list = document.getElementById("userList");
+      list.innerHTML = "";
+      bookings.forEach(b => {
+        let item = document.createElement("li");
+        item.textContent = b.destination + " on " + b.date;
+        list.appendChild(item);
+      });
+    }
+
+   
+    function showAdmin() {
+      let list = document.getElementById("adminList");
+      list.innerHTML = "";
+      bookings.forEach(b => {
+        let item = document.createElement("li");
+        item.textContent = b.user + " booked " + b.destination + " on " + b.date;
+        list.appendChild(item);
+      });
+    }
+
+    
+    show("user");
+  </script>
+</body>
+</html>
